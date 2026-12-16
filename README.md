@@ -9,7 +9,7 @@ An asterisk, `54% • 2h 50m`: the 5-hour limit and the time until it resets; th
 - **No login, no tokens, no setup.** The extension asks the Claude Code CLI you are already signed in to: `claude -p /usage`, every 5 minutes while the window is focused, and when you come back to the window. That command answers in a second or two and uses no model tokens. The numbers are your account's, so usage from the Claude desktop app and claude.ai counts too.
 - **Needs** the Claude Code CLI on this machine. If `claude` is not on PATH or in the usual install folders (`~/.local/bin`, `/opt/homebrew/bin`, `/usr/local/bin`), set `claudeUsage.claudePath`.
 - The indicator turns amber from 75% and red from 90% of either limit.
-- Click the indicator to refresh now. The asterisk spins while the usage is being read.
+- Click the indicator to refresh now. While the usage is being read, a spinner takes the asterisk's place.
 
 ## Indicator display
 

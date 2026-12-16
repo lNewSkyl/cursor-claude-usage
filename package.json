@@ -108,41 +108,6 @@
           "fontCharacter": "\\e0ff"
         }
       },
-      "claude-usage-logo-1": {
-        "description": "Claude Usage asterisk",
-        "default": {
-          "fontPath": "./media/claude-usage.ttf",
-          "fontCharacter": "\\e0f1"
-        }
-      },
-      "claude-usage-logo-2": {
-        "description": "Claude Usage asterisk",
-        "default": {
-          "fontPath": "./media/claude-usage.ttf",
-          "fontCharacter": "\\e0f2"
-        }
-      },
-      "claude-usage-logo-3": {
-        "description": "Claude Usage asterisk",
-        "default": {
-          "fontPath": "./media/claude-usage.ttf",
-          "fontCharacter": "\\e0f3"
-        }
-      },
-      "claude-usage-logo-4": {
-        "description": "Claude Usage asterisk",
-        "default": {
-          "fontPath": "./media/claude-usage.ttf",
-          "fontCharacter": "\\e0f4"
-        }
-      },
-      "claude-usage-logo-5": {
-        "description": "Claude Usage asterisk",
-        "default": {
-          "fontPath": "./media/claude-usage.ttf",
-          "fontCharacter": "\\e0f5"
-        }
-      },
       "claude-usage-bars-0-0": {
         "description": "Claude Usage bars",
         "default": {
