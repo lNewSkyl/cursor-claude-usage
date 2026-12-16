@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 (unreleased)
+
+- A Claude-style spark replaces the ✳ character in the indicator and the tooltip, and it spins while the usage is being read.
+
 ## 0.1.0 (2026-12-16)
 
 - Claude Code limits in the status bar: the 5-hour limit with time to reset, and a small icon with the 5-hour and weekly bars.

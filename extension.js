@@ -3,7 +3,8 @@ const cp = require('child_process');
 const os = require('os');
 const path = require('path');
 
-const STAR = '✳';
+const STAR = '$(claude-usage-logo)';
+const SPIN = '$(claude-usage-logo~spin)';
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 
 function parseReset(text, now) {
@@ -114,7 +115,7 @@ function activate(context) {
     md.isTrusted = { enabledCommands: ['claudeUsage.refresh', 'claudeUsage.openUsage', 'workbench.action.openSettings'] };
     if (!five && !week) {
       item.color = undefined;
-      item.text = running ? `${STAR} $(sync~spin)` : `${STAR} —`;
+      item.text = running ? SPIN : `${STAR} —`;
       if (state.notFound) md.appendMarkdown('Claude Code CLI (`claude`) was not found. Install Claude Code or set its path in [settings](command:workbench.action.openSettings?%22claudeUsage.claudePath%22).');
       else if (state.error) md.appendMarkdown('Could not read Claude usage: ' + state.error.replace(/[[\]`*_]/g, ''));
       else md.appendMarkdown('Reading Claude usage…');
@@ -127,9 +128,10 @@ function activate(context) {
     const main = five || week;
     const display = cfg().get('display');
     const lvl = (w, steps) => (w ? Math.min(steps, Math.round((w.pct / 100) * steps)) : 0);
-    if (display === 'iconOnly') item.text = STAR;
-    else if (display === 'cakeDiagram') item.text = `$(claude-usage-pie-${lvl(five, 20)})`;
-    else item.text = `${STAR} ${Math.round(main.pct)}%${main.reset ? ' • ' + left(main.reset - now) : ''} $(claude-usage-bars-${lvl(five, 10)}-${lvl(week, 10)})`;
+    const star = running ? SPIN : STAR;
+    if (display === 'iconOnly') item.text = star;
+    else if (display === 'cakeDiagram') item.text = `${running ? SPIN + ' ' : ''}$(claude-usage-pie-${lvl(five, 20)})`;
+    else item.text = `${star} ${Math.round(main.pct)}%${main.reset ? ' • ' + left(main.reset - now) : ''} $(claude-usage-bars-${lvl(five, 10)}-${lvl(week, 10)})`;
     const worst = Math.max(five ? five.pct : 0, week ? week.pct : 0);
     item.color = worst >= 90 ? new vscode.ThemeColor('errorForeground') : worst >= 75 ? new vscode.ThemeColor('editorWarning.foreground') : undefined;
     const BAR_W = 220;
@@ -189,8 +191,8 @@ function activate(context) {
     vscode.commands.registerCommand('claudeUsage.chooseDisplay', async () => {
       const current = cfg().get('display') || 'percentageBar';
       const items = [
-        { label: 'Percentage bar', value: 'percentageBar', description: '✳ 42% • 2h 9m with two bars' },
-        { label: 'Icon only', value: 'iconOnly', description: '✳, numbers in the tooltip' },
+        { label: 'Percentage bar', value: 'percentageBar', description: '$(claude-usage-logo) 42% • 2h 9m with two bars' },
+        { label: 'Icon only', value: 'iconOnly', description: '$(claude-usage-logo), numbers in the tooltip' },
         { label: 'Cake diagram', value: 'cakeDiagram', description: 'a pie of the 5-hour limit' },
       ].map((i) => ({ ...i, picked: i.value === current, label: (i.value === current ? '$(check) ' : '') + i.label }));
       const pick = await vscode.window.showQuickPick(items, { title: 'Claude Usage: Indicator Display' });

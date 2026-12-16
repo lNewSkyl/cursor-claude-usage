@@ -2,14 +2,14 @@
 
 Claude Code subscription limits in the Cursor or VS Code status bar, like the usage indicator of the RubyMine LLM usage plugin.
 
-`✳ 54% • 2h 50m` is the 5-hour limit and the time until it resets; the small icon next to it shows two bars, the 5-hour limit on top and the weekly limit below. The tooltip shows both limits with their bars and reset times.
+A spark, `54% • 2h 50m`: the 5-hour limit and the time until it resets; the small icon next to it shows two bars, the 5-hour limit on top and the weekly limit below. The tooltip shows both limits with their bars and reset times.
 
 ## How it works
 
 - **No login, no tokens, no setup.** The extension asks the Claude Code CLI you are already signed in to: `claude -p /usage`, every 5 minutes while the window is focused, and when you come back to the window. That command answers in a second or two and uses no model tokens. The numbers are your account's, so usage from the Claude desktop app and claude.ai counts too.
 - **Needs** the Claude Code CLI on this machine. If `claude` is not on PATH or in the usual install folders (`~/.local/bin`, `/opt/homebrew/bin`, `/usr/local/bin`), set `claudeUsage.claudePath`.
 - The indicator turns amber from 75% and red from 90% of either limit.
-- Click the indicator to refresh now.
+- Click the indicator to refresh now. The spark spins while the usage is being read.
 
 ## Indicator display
 
@@ -17,8 +17,8 @@ Choose it with **Claude Usage: Choose Indicator Display…** in the Command Pale
 
 | Mode | Looks like | Status bar |
 | --- | --- | --- |
-| `percentageBar` (default) | <img src="https://raw.githubusercontent.com/lNewSkyl/cursor-claude-usage/main/docs/screenshots/percentageBar.png" height="34" alt="Percentage bar: 82% and 2m until reset, with the bars icon"> | `✳ 54% • 2h 50m` and an icon with the 5-hour (top) and weekly (bottom) bars |
-| `iconOnly` | <img src="https://raw.githubusercontent.com/lNewSkyl/cursor-claude-usage/main/docs/screenshots/iconOnly.png" height="34" alt="Icon only: the asterisk"> | `✳` only; hover for the numbers |
+| `percentageBar` (default) | <img src="https://raw.githubusercontent.com/lNewSkyl/cursor-claude-usage/main/docs/screenshots/percentageBar.png" height="34" alt="Percentage bar: 82% and 2m until reset, with the bars icon"> | the spark, `54% • 2h 50m` and an icon with the 5-hour (top) and weekly (bottom) bars |
+| `iconOnly` | <img src="https://raw.githubusercontent.com/lNewSkyl/cursor-claude-usage/main/docs/screenshots/iconOnly.png" height="34" alt="Icon only: the asterisk"> | the spark only; hover for the numbers |
 | `cakeDiagram` | <img src="https://raw.githubusercontent.com/lNewSkyl/cursor-claude-usage/main/docs/screenshots/cakeDiagram.png" height="34" alt="Cake diagram: a pie of the 5-hour limit"> | only a pie of the 5-hour limit |
 
 The screenshots are at 82% of the 5-hour limit, so the indicator is amber; below 75% it has the status bar's usual text color.

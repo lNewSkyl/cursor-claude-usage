@@ -63,7 +63,29 @@ function pie(step) {
   return parts.join(' ');
 }
 
+const LOGO_C = 500;
+const LOGO_R = 480;
+const RAYS = [1, 0.8, 0.94, 0.76, 0.98, 0.84, 0.9, 0.78, 1, 0.82, 0.92, 0.74];
+
+function logo() {
+  return RAYS.map((len, i) => {
+    const a = (i / RAYS.length) * 2 * Math.PI + 0.12 * Math.sin(i * 2.3);
+    const L = LOGO_R * len;
+    const wb = 18;
+    const wt = 46;
+    const pts = [[-wb, 0]];
+    for (let k = 0; k <= 10; k++) {
+      const t = Math.PI + (Math.PI * k) / 10;
+      pts.push([wt * Math.cos(t), L - wt - wt * Math.sin(t)]);
+    }
+    pts.push([wb, 0]);
+    const cos = Math.cos(a), sin = Math.sin(a);
+    return poly(pts.map(([x, y]) => [LOGO_C + x * cos + y * sin, LOGO_C - x * sin + y * cos]).reverse());
+  }).join(' ');
+}
+
 const glyphs = [];
+glyphs.push({ id: 'claude-usage-logo', code: 0xe0ff, adv: EM, d: logo() });
 let code = 0xe000;
 for (let a = 0; a <= LEVELS; a++) for (let b = 0; b <= LEVELS; b++) glyphs.push({ id: `claude-usage-bars-${a}-${b}`, code: code++, adv: BAR_W, d: bars(a, b) });
 for (let s = 0; s <= PIE_STEPS; s++) glyphs.push({ id: `claude-usage-pie-${s}`, code: code++, adv: EM, d: pie(s) });
@@ -83,7 +105,7 @@ const pkgFile = path.join(ROOT, 'package.json');
 const pkg = JSON.parse(fs.readFileSync(pkgFile, 'utf8'));
 pkg.contributes = pkg.contributes || {};
 pkg.contributes.icons = Object.fromEntries(glyphs.map((g) => [g.id, {
-  description: g.id.startsWith('claude-usage-bars') ? 'Claude Usage bars' : 'Claude Usage pie',
+  description: g.id === 'claude-usage-logo' ? 'Claude Usage spark' : g.id.startsWith('claude-usage-bars') ? 'Claude Usage bars' : 'Claude Usage pie',
   default: { fontPath: './media/claude-usage.ttf', fontCharacter: '\\' + g.code.toString(16) },
 }]));
 fs.writeFileSync(pkgFile, JSON.stringify(pkg, null, 2) + '\n');
