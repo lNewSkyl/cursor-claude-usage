@@ -9,11 +9,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/lNewSkyl/claude-usage"
+    "url": "https://github.com/lNewSkyl/cursor-claude-usage"
   },
-  "homepage": "https://github.com/lNewSkyl/claude-usage#readme",
+  "homepage": "https://github.com/lNewSkyl/cursor-claude-usage#readme",
   "bugs": {
-    "url": "https://github.com/lNewSkyl/claude-usage/issues"
+    "url": "https://github.com/lNewSkyl/cursor-claude-usage/issues"
   },
   "engines": {
     "vscode": "^1.80.0"
