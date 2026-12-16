@@ -66,10 +66,11 @@ function pie(step) {
 const LOGO_C = 500;
 const LOGO_R = 440;
 const LOGO_W = 72;
+const LOGO_FRAMES = 6;
 
-function logo() {
+function logo(turn = 0) {
   return [0, 45, 90, 135].map((deg) => {
-    const a = (deg * Math.PI) / 180;
+    const a = ((deg + turn) * Math.PI) / 180;
     const ux = Math.sin(a), uy = Math.cos(a);
     const end = (sgn) => arcPoints(LOGO_C + sgn * ux * (LOGO_R - LOGO_W), LOGO_C + sgn * uy * (LOGO_R - LOGO_W), LOGO_W, a + (sgn > 0 ? -Math.PI / 2 : Math.PI / 2), a + (sgn > 0 ? Math.PI / 2 : 1.5 * Math.PI), 12);
     return poly([...end(1), ...end(-1)]);
@@ -78,6 +79,7 @@ function logo() {
 
 const glyphs = [];
 glyphs.push({ id: 'claude-usage-logo', code: 0xe0ff, adv: EM, d: logo() });
+for (let k = 1; k < LOGO_FRAMES; k++) glyphs.push({ id: `claude-usage-logo-${k}`, code: 0xe0f0 + k, adv: EM, d: logo((45 * k) / LOGO_FRAMES) });
 let code = 0xe000;
 for (let a = 0; a <= LEVELS; a++) for (let b = 0; b <= LEVELS; b++) glyphs.push({ id: `claude-usage-bars-${a}-${b}`, code: code++, adv: BAR_W, d: bars(a, b) });
 for (let s = 0; s <= PIE_STEPS; s++) glyphs.push({ id: `claude-usage-pie-${s}`, code: code++, adv: EM, d: pie(s) });
@@ -97,7 +99,7 @@ const pkgFile = path.join(ROOT, 'package.json');
 const pkg = JSON.parse(fs.readFileSync(pkgFile, 'utf8'));
 pkg.contributes = pkg.contributes || {};
 pkg.contributes.icons = Object.fromEntries(glyphs.map((g) => [g.id, {
-  description: g.id === 'claude-usage-logo' ? 'Claude Usage asterisk' : g.id.startsWith('claude-usage-bars') ? 'Claude Usage bars' : 'Claude Usage pie',
+  description: g.id.startsWith('claude-usage-logo') ? 'Claude Usage asterisk' : g.id.startsWith('claude-usage-bars') ? 'Claude Usage bars' : 'Claude Usage pie',
   default: { fontPath: './media/claude-usage.ttf', fontCharacter: '\\' + g.code.toString(16) },
 }]));
 fs.writeFileSync(pkgFile, JSON.stringify(pkg, null, 2) + '\n');

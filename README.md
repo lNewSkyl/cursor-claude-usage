@@ -17,9 +17,9 @@ Choose it with **Claude Usage: Choose Indicator Display…** in the Command Pale
 
 | Mode | Looks like | Status bar |
 | --- | --- | --- |
-| `percentageBar` (default) | <img src="https://raw.githubusercontent.com/lNewSkyl/cursor-claude-usage/main/docs/screenshots/percentageBar.png" height="34" alt="Percentage bar: 82% and 2m until reset, with the bars icon"> | the asterisk, `54% • 2h 50m` and an icon with the 5-hour (top) and weekly (bottom) bars |
-| `iconOnly` | <img src="https://raw.githubusercontent.com/lNewSkyl/cursor-claude-usage/main/docs/screenshots/iconOnly.png" height="34" alt="Icon only: the asterisk"> | the asterisk only; hover for the numbers |
-| `cakeDiagram` | <img src="https://raw.githubusercontent.com/lNewSkyl/cursor-claude-usage/main/docs/screenshots/cakeDiagram.png" height="34" alt="Cake diagram: a pie of the 5-hour limit"> | only a pie of the 5-hour limit |
+| `percentageBar` (default) | <img src="https://raw.githubusercontent.com/lNewSkyl/cursor-claude-usage/main/docs/screenshots/percentageBar.png" width="220" alt="Percentage bar: 82% and 2m until reset, with the bars icon"> | the asterisk, `54% • 2h 50m` and an icon with the 5-hour (top) and weekly (bottom) bars |
+| `iconOnly` | <img src="https://raw.githubusercontent.com/lNewSkyl/cursor-claude-usage/main/docs/screenshots/iconOnly.png" width="220" alt="Icon only: the asterisk"> | the asterisk only; hover for the numbers |
+| `cakeDiagram` | <img src="https://raw.githubusercontent.com/lNewSkyl/cursor-claude-usage/main/docs/screenshots/cakeDiagram.png" width="220" alt="Cake diagram: a pie of the 5-hour limit"> | only a pie of the 5-hour limit |
 
 The screenshots are at 82% of the 5-hour limit, so the indicator is amber; below 75% it has the status bar's usual text color.
 

@@ -4,7 +4,7 @@ const os = require('os');
 const path = require('path');
 
 const STAR = '$(claude-usage-logo)';
-const SPIN = '$(claude-usage-logo~spin)';
+const FRAMES = ['$(claude-usage-logo)', ...[1, 2, 3, 4, 5].map((k) => `$(claude-usage-logo-${k})`)];
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 
 function parseReset(text, now) {
@@ -105,6 +105,8 @@ function activate(context) {
 
   let state = { five: null, week: null, updated: 0, error: null, notFound: false };
   let running = false;
+  let frame = 0;
+  let spinner = null;
 
   const render = () => {
     const now = Date.now();
@@ -115,7 +117,7 @@ function activate(context) {
     md.isTrusted = { enabledCommands: ['claudeUsage.refresh', 'claudeUsage.openUsage', 'workbench.action.openSettings'] };
     if (!five && !week) {
       item.color = undefined;
-      item.text = running ? SPIN : `${STAR} —`;
+      item.text = running ? FRAMES[frame] : `${STAR} —`;
       if (state.notFound) md.appendMarkdown('Claude Code CLI (`claude`) was not found. Install Claude Code or set its path in [settings](command:workbench.action.openSettings?%22claudeUsage.claudePath%22).');
       else if (state.error) md.appendMarkdown('Could not read Claude usage: ' + state.error.replace(/[[\]`*_]/g, ''));
       else md.appendMarkdown('Reading Claude usage…');
@@ -128,9 +130,9 @@ function activate(context) {
     const main = five || week;
     const display = cfg().get('display');
     const lvl = (w, steps) => (w ? Math.min(steps, Math.round((w.pct / 100) * steps)) : 0);
-    const star = running ? SPIN : STAR;
+    const star = running ? FRAMES[frame] : STAR;
     if (display === 'iconOnly') item.text = star;
-    else if (display === 'cakeDiagram') item.text = `${running ? SPIN + ' ' : ''}$(claude-usage-pie-${lvl(five, 20)})`;
+    else if (display === 'cakeDiagram') item.text = `${running ? FRAMES[frame] + ' ' : ''}$(claude-usage-pie-${lvl(five, 20)})`;
     else item.text = `${star} ${Math.round(main.pct)}%${main.reset ? ' • ' + left(main.reset - now) : ''} $(claude-usage-bars-${lvl(five, 10)}-${lvl(week, 10)})`;
     const worst = Math.max(five ? five.pct : 0, week ? week.pct : 0);
     item.color = worst >= 90 ? new vscode.ThemeColor('errorForeground') : worst >= 75 ? new vscode.ThemeColor('editorWarning.foreground') : undefined;
@@ -158,6 +160,8 @@ function activate(context) {
   const refresh = async () => {
     if (running) return;
     running = true;
+    frame = 0;
+    spinner = setInterval(() => { frame = (frame + 1) % FRAMES.length; render(); }, 70);
     render();
     try {
       const text = await runUsage(cfg().get('claudePath'));
@@ -168,6 +172,8 @@ function activate(context) {
     } catch (e) {
       state = { ...state, error: e.message, notFound: !!e.notFound };
     } finally {
+      clearInterval(spinner);
+      spinner = null;
       running = false;
       render();
     }
@@ -186,7 +192,7 @@ function activate(context) {
 
   context.subscriptions.push(
     item,
-    { dispose: () => { clearInterval(timer); clearInterval(tick); } },
+    { dispose: () => { clearInterval(timer); clearInterval(tick); clearInterval(spinner); } },
     vscode.commands.registerCommand('claudeUsage.refresh', refresh),
     vscode.commands.registerCommand('claudeUsage.chooseDisplay', async () => {
       const current = cfg().get('display') || 'percentageBar';
