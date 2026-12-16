@@ -102,7 +102,7 @@
     },
     "icons": {
       "claude-usage-logo": {
-        "description": "Claude Usage spark",
+        "description": "Claude Usage asterisk",
         "default": {
           "fontPath": "./media/claude-usage.ttf",
           "fontCharacter": "\\e0ff"

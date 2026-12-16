@@ -64,23 +64,15 @@ function pie(step) {
 }
 
 const LOGO_C = 500;
-const LOGO_R = 480;
-const RAYS = [1, 0.8, 0.94, 0.76, 0.98, 0.84, 0.9, 0.78, 1, 0.82, 0.92, 0.74];
+const LOGO_R = 440;
+const LOGO_W = 72;
 
 function logo() {
-  return RAYS.map((len, i) => {
-    const a = (i / RAYS.length) * 2 * Math.PI + 0.12 * Math.sin(i * 2.3);
-    const L = LOGO_R * len;
-    const wb = 18;
-    const wt = 46;
-    const pts = [[-wb, 0]];
-    for (let k = 0; k <= 10; k++) {
-      const t = Math.PI + (Math.PI * k) / 10;
-      pts.push([wt * Math.cos(t), L - wt - wt * Math.sin(t)]);
-    }
-    pts.push([wb, 0]);
-    const cos = Math.cos(a), sin = Math.sin(a);
-    return poly(pts.map(([x, y]) => [LOGO_C + x * cos + y * sin, LOGO_C - x * sin + y * cos]).reverse());
+  return [0, 45, 90, 135].map((deg) => {
+    const a = (deg * Math.PI) / 180;
+    const ux = Math.sin(a), uy = Math.cos(a);
+    const end = (sgn) => arcPoints(LOGO_C + sgn * ux * (LOGO_R - LOGO_W), LOGO_C + sgn * uy * (LOGO_R - LOGO_W), LOGO_W, a + (sgn > 0 ? -Math.PI / 2 : Math.PI / 2), a + (sgn > 0 ? Math.PI / 2 : 1.5 * Math.PI), 12);
+    return poly([...end(1), ...end(-1)]);
   }).join(' ');
 }
 
@@ -105,7 +97,7 @@ const pkgFile = path.join(ROOT, 'package.json');
 const pkg = JSON.parse(fs.readFileSync(pkgFile, 'utf8'));
 pkg.contributes = pkg.contributes || {};
 pkg.contributes.icons = Object.fromEntries(glyphs.map((g) => [g.id, {
-  description: g.id === 'claude-usage-logo' ? 'Claude Usage spark' : g.id.startsWith('claude-usage-bars') ? 'Claude Usage bars' : 'Claude Usage pie',
+  description: g.id === 'claude-usage-logo' ? 'Claude Usage asterisk' : g.id.startsWith('claude-usage-bars') ? 'Claude Usage bars' : 'Claude Usage pie',
   default: { fontPath: './media/claude-usage.ttf', fontCharacter: '\\' + g.code.toString(16) },
 }]));
 fs.writeFileSync(pkgFile, JSON.stringify(pkg, null, 2) + '\n');
