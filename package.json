@@ -1,7 +1,7 @@
 {
   "name": "claude-usage",
   "displayName": "Claude Usage",
-  "description": "Claude Code subscription limits in the status bar, like the RubyMine usage indicator: the 5-hour limit, time to reset and the weekly limit, as text, bars or a pie. Asks the Claude Code CLI (claude /usage): no login, no tokens, no setup.",
+  "description": "Claude Code subscription limits in the status bar: the 5-hour limit, time to reset and the weekly limit, as text, bars or a pie. Asks the Claude Code CLI (claude /usage): no login, no tokens, no setup.",
   "icon": "media/icon.png",
   "version": "0.1.1",
   "publisher": "lnewskyl",
@@ -30,8 +30,7 @@
     "limits",
     "quota",
     "rate limit",
-    "status bar",
-    "rubymine"
+    "status bar"
   ],
   "main": "./extension.js",
   "activationEvents": [
@@ -85,7 +84,7 @@
             "Only a pie chart of the 5-hour limit."
           ],
           "default": "percentageBar",
-          "description": "How the usage indicator looks in the status bar, like Indicator display in the RubyMine usage plugin. The tooltip always shows both limits."
+          "description": "How the usage indicator looks in the status bar. The tooltip always shows both limits."
         },
         "claudeUsage.refreshMinutes": {
           "type": "number",

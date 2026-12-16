@@ -2,6 +2,7 @@
 
 ## 0.1.1 (unreleased)
 
+- The description no longer compares the extension to a RubyMine plugin.
 - The asterisk from the extension icon replaces the ✳ character in the indicator and the tooltip, and a spinner takes its place while the usage is being read.
 
 ## 0.1.0 (2026-12-16)
