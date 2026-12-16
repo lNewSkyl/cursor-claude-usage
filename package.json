@@ -3,7 +3,7 @@
   "displayName": "Claude Usage",
   "description": "Claude Code subscription limits in the status bar: the 5-hour limit, time to reset and the weekly limit, as text, bars or a pie. Asks the Claude Code CLI (claude /usage): no login, no tokens, no setup.",
   "icon": "media/icon.png",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "publisher": "lnewskyl",
   "author": "Aleh Navitski",
   "license": "MIT",

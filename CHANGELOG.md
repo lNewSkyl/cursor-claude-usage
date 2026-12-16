@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 (2026-12-17)
+
+- First version published to Open VSX from GitHub by the release workflow, with no access token. Nothing changed in the extension.
+
 ## 0.1.1 (2026-12-16)
 
 - The description no longer compares the extension to a RubyMine plugin.
