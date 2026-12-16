@@ -26,6 +26,7 @@ jobs:
       tag: ${{ steps.info.outputs.tag }}
       vsix: ${{ steps.info.outputs.vsix }}
       notes: ${{ steps.info.outputs.notes }}
+      api: ${{ steps.info.outputs.api }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -46,7 +47,7 @@ jobs:
             const m = new RegExp("^## " + p.version.replace(/\./g, "\\.") + "\\b.*\\n([\\s\\S]*?)(?=^## |(?![\\s\\S]))", "m").exec(log);
             if (!m) { console.error(`No CHANGELOG entry for ${p.version}`); process.exit(1); }
             const out = fs.createWriteStream(process.env.GITHUB_OUTPUT, { flags: "a" });
-            out.write(`tag=${tag}\nvsix=dist/${p.publisher}.${p.name}-${p.version}.vsix\nnotes<<EOF_NOTES\n${m[1].trim()}\nEOF_NOTES\n`);
+            out.write(`tag=${tag}\napi=${p.publisher}/${p.name}/${p.version}\nvsix=dist/${p.publisher}.${p.name}-${p.version}.vsix\nnotes<<EOF_NOTES\n${m[1].trim()}\nEOF_NOTES\n`);
           '
       - run: ./scripts/build.sh
       - run: git diff --exit-code -- package.json media/claude-usage.ttf
@@ -97,4 +98,10 @@ jobs:
           path: dist
       - env:
           VSIX: ${{ needs.build.outputs.vsix }}
-        run: npx --yes ovsx@1.5.0 publish "$VSIX" --trusted-publishing
+          API: ${{ needs.build.outputs.api }}
+        run: |
+          if [ "$(curl -s -o /dev/null -w '%{http_code}' "https://open-vsx.org/api/$API")" = 200 ]; then
+            echo "$API is already on Open VSX, nothing to publish"
+            exit 0
+          fi
+          npx --yes ovsx@1.5.0 publish "$VSIX" --trusted-publishing
