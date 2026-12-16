@@ -1,0 +1,1107 @@
+{
+  "name": "claude-usage",
+  "displayName": "Claude Usage",
+  "description": "Claude Code subscription limits in the status bar, like the RubyMine usage indicator: the 5-hour limit, time to reset and the weekly limit, as text, bars or a pie. Asks the Claude Code CLI (claude /usage): no login, no tokens, no setup.",
+  "icon": "media/icon.png",
+  "version": "0.1.0",
+  "publisher": "lnewskyl",
+  "author": "Aleh Navitski",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lNewSkyl/claude-usage"
+  },
+  "homepage": "https://github.com/lNewSkyl/claude-usage#readme",
+  "bugs": {
+    "url": "https://github.com/lNewSkyl/claude-usage/issues"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "AI",
+    "Other"
+  ],
+  "keywords": [
+    "claude",
+    "claude code",
+    "anthropic",
+    "usage",
+    "limits",
+    "quota",
+    "rate limit",
+    "status bar",
+    "rubymine"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "claudeUsage.refresh",
+        "title": "Refresh",
+        "category": "Claude Usage"
+      },
+      {
+        "command": "claudeUsage.chooseDisplay",
+        "title": "Choose Indicator Display…",
+        "category": "Claude Usage"
+      },
+      {
+        "command": "claudeUsage.openUsage",
+        "title": "Open Usage Page",
+        "category": "Claude Usage"
+      }
+    ],
+    "configuration": {
+      "title": "Claude Usage",
+      "properties": {
+        "claudeUsage.alignment": {
+          "type": "string",
+          "enum": [
+            "right",
+            "left"
+          ],
+          "default": "right",
+          "description": "Side of the status bar for the usage indicator. Takes effect after a window reload."
+        },
+        "claudeUsage.claudePath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the Claude Code CLI. Empty: `claude` on PATH or in the usual install folders (~/.local/bin, /opt/homebrew/bin, /usr/local/bin)."
+        },
+        "claudeUsage.display": {
+          "type": "string",
+          "enum": [
+            "percentageBar",
+            "iconOnly",
+            "cakeDiagram"
+          ],
+          "enumDescriptions": [
+            "Icon, the 5-hour percentage and time to reset, and a small icon with the 5-hour (top) and weekly (bottom) bars.",
+            "Only the icon; the numbers are in the tooltip.",
+            "Only a pie chart of the 5-hour limit."
+          ],
+          "default": "percentageBar",
+          "description": "How the usage indicator looks in the status bar, like Indicator display in the RubyMine usage plugin. The tooltip always shows both limits."
+        },
+        "claudeUsage.refreshMinutes": {
+          "type": "number",
+          "default": 5,
+          "minimum": 1,
+          "description": "How often to read the limits from Claude Code, in minutes, while the window is focused. Each read runs `claude -p /usage`, which takes a second or two and uses no tokens."
+        },
+        "claudeUsage.usagePage": {
+          "type": "string",
+          "default": "https://claude.ai/settings/usage",
+          "description": "Page opened when you click the usage indicator."
+        }
+      }
+    },
+    "icons": {
+      "claude-usage-bars-0-0": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e000"
+        }
+      },
+      "claude-usage-bars-0-1": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e001"
+        }
+      },
+      "claude-usage-bars-0-2": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e002"
+        }
+      },
+      "claude-usage-bars-0-3": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e003"
+        }
+      },
+      "claude-usage-bars-0-4": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e004"
+        }
+      },
+      "claude-usage-bars-0-5": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e005"
+        }
+      },
+      "claude-usage-bars-0-6": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e006"
+        }
+      },
+      "claude-usage-bars-0-7": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e007"
+        }
+      },
+      "claude-usage-bars-0-8": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e008"
+        }
+      },
+      "claude-usage-bars-0-9": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e009"
+        }
+      },
+      "claude-usage-bars-0-10": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e00a"
+        }
+      },
+      "claude-usage-bars-1-0": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e00b"
+        }
+      },
+      "claude-usage-bars-1-1": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e00c"
+        }
+      },
+      "claude-usage-bars-1-2": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e00d"
+        }
+      },
+      "claude-usage-bars-1-3": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e00e"
+        }
+      },
+      "claude-usage-bars-1-4": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e00f"
+        }
+      },
+      "claude-usage-bars-1-5": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e010"
+        }
+      },
+      "claude-usage-bars-1-6": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e011"
+        }
+      },
+      "claude-usage-bars-1-7": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e012"
+        }
+      },
+      "claude-usage-bars-1-8": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e013"
+        }
+      },
+      "claude-usage-bars-1-9": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e014"
+        }
+      },
+      "claude-usage-bars-1-10": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e015"
+        }
+      },
+      "claude-usage-bars-2-0": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e016"
+        }
+      },
+      "claude-usage-bars-2-1": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e017"
+        }
+      },
+      "claude-usage-bars-2-2": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e018"
+        }
+      },
+      "claude-usage-bars-2-3": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e019"
+        }
+      },
+      "claude-usage-bars-2-4": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e01a"
+        }
+      },
+      "claude-usage-bars-2-5": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e01b"
+        }
+      },
+      "claude-usage-bars-2-6": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e01c"
+        }
+      },
+      "claude-usage-bars-2-7": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e01d"
+        }
+      },
+      "claude-usage-bars-2-8": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e01e"
+        }
+      },
+      "claude-usage-bars-2-9": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e01f"
+        }
+      },
+      "claude-usage-bars-2-10": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e020"
+        }
+      },
+      "claude-usage-bars-3-0": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e021"
+        }
+      },
+      "claude-usage-bars-3-1": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e022"
+        }
+      },
+      "claude-usage-bars-3-2": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e023"
+        }
+      },
+      "claude-usage-bars-3-3": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e024"
+        }
+      },
+      "claude-usage-bars-3-4": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e025"
+        }
+      },
+      "claude-usage-bars-3-5": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e026"
+        }
+      },
+      "claude-usage-bars-3-6": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e027"
+        }
+      },
+      "claude-usage-bars-3-7": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e028"
+        }
+      },
+      "claude-usage-bars-3-8": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e029"
+        }
+      },
+      "claude-usage-bars-3-9": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e02a"
+        }
+      },
+      "claude-usage-bars-3-10": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e02b"
+        }
+      },
+      "claude-usage-bars-4-0": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e02c"
+        }
+      },
+      "claude-usage-bars-4-1": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e02d"
+        }
+      },
+      "claude-usage-bars-4-2": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e02e"
+        }
+      },
+      "claude-usage-bars-4-3": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e02f"
+        }
+      },
+      "claude-usage-bars-4-4": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e030"
+        }
+      },
+      "claude-usage-bars-4-5": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e031"
+        }
+      },
+      "claude-usage-bars-4-6": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e032"
+        }
+      },
+      "claude-usage-bars-4-7": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e033"
+        }
+      },
+      "claude-usage-bars-4-8": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e034"
+        }
+      },
+      "claude-usage-bars-4-9": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e035"
+        }
+      },
+      "claude-usage-bars-4-10": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e036"
+        }
+      },
+      "claude-usage-bars-5-0": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e037"
+        }
+      },
+      "claude-usage-bars-5-1": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e038"
+        }
+      },
+      "claude-usage-bars-5-2": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e039"
+        }
+      },
+      "claude-usage-bars-5-3": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e03a"
+        }
+      },
+      "claude-usage-bars-5-4": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e03b"
+        }
+      },
+      "claude-usage-bars-5-5": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e03c"
+        }
+      },
+      "claude-usage-bars-5-6": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e03d"
+        }
+      },
+      "claude-usage-bars-5-7": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e03e"
+        }
+      },
+      "claude-usage-bars-5-8": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e03f"
+        }
+      },
+      "claude-usage-bars-5-9": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e040"
+        }
+      },
+      "claude-usage-bars-5-10": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e041"
+        }
+      },
+      "claude-usage-bars-6-0": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e042"
+        }
+      },
+      "claude-usage-bars-6-1": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e043"
+        }
+      },
+      "claude-usage-bars-6-2": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e044"
+        }
+      },
+      "claude-usage-bars-6-3": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e045"
+        }
+      },
+      "claude-usage-bars-6-4": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e046"
+        }
+      },
+      "claude-usage-bars-6-5": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e047"
+        }
+      },
+      "claude-usage-bars-6-6": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e048"
+        }
+      },
+      "claude-usage-bars-6-7": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e049"
+        }
+      },
+      "claude-usage-bars-6-8": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e04a"
+        }
+      },
+      "claude-usage-bars-6-9": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e04b"
+        }
+      },
+      "claude-usage-bars-6-10": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e04c"
+        }
+      },
+      "claude-usage-bars-7-0": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e04d"
+        }
+      },
+      "claude-usage-bars-7-1": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e04e"
+        }
+      },
+      "claude-usage-bars-7-2": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e04f"
+        }
+      },
+      "claude-usage-bars-7-3": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e050"
+        }
+      },
+      "claude-usage-bars-7-4": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e051"
+        }
+      },
+      "claude-usage-bars-7-5": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e052"
+        }
+      },
+      "claude-usage-bars-7-6": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e053"
+        }
+      },
+      "claude-usage-bars-7-7": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e054"
+        }
+      },
+      "claude-usage-bars-7-8": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e055"
+        }
+      },
+      "claude-usage-bars-7-9": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e056"
+        }
+      },
+      "claude-usage-bars-7-10": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e057"
+        }
+      },
+      "claude-usage-bars-8-0": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e058"
+        }
+      },
+      "claude-usage-bars-8-1": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e059"
+        }
+      },
+      "claude-usage-bars-8-2": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e05a"
+        }
+      },
+      "claude-usage-bars-8-3": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e05b"
+        }
+      },
+      "claude-usage-bars-8-4": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e05c"
+        }
+      },
+      "claude-usage-bars-8-5": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e05d"
+        }
+      },
+      "claude-usage-bars-8-6": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e05e"
+        }
+      },
+      "claude-usage-bars-8-7": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e05f"
+        }
+      },
+      "claude-usage-bars-8-8": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e060"
+        }
+      },
+      "claude-usage-bars-8-9": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e061"
+        }
+      },
+      "claude-usage-bars-8-10": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e062"
+        }
+      },
+      "claude-usage-bars-9-0": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e063"
+        }
+      },
+      "claude-usage-bars-9-1": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e064"
+        }
+      },
+      "claude-usage-bars-9-2": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e065"
+        }
+      },
+      "claude-usage-bars-9-3": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e066"
+        }
+      },
+      "claude-usage-bars-9-4": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e067"
+        }
+      },
+      "claude-usage-bars-9-5": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e068"
+        }
+      },
+      "claude-usage-bars-9-6": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e069"
+        }
+      },
+      "claude-usage-bars-9-7": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e06a"
+        }
+      },
+      "claude-usage-bars-9-8": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e06b"
+        }
+      },
+      "claude-usage-bars-9-9": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e06c"
+        }
+      },
+      "claude-usage-bars-9-10": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e06d"
+        }
+      },
+      "claude-usage-bars-10-0": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e06e"
+        }
+      },
+      "claude-usage-bars-10-1": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e06f"
+        }
+      },
+      "claude-usage-bars-10-2": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e070"
+        }
+      },
+      "claude-usage-bars-10-3": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e071"
+        }
+      },
+      "claude-usage-bars-10-4": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e072"
+        }
+      },
+      "claude-usage-bars-10-5": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e073"
+        }
+      },
+      "claude-usage-bars-10-6": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e074"
+        }
+      },
+      "claude-usage-bars-10-7": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e075"
+        }
+      },
+      "claude-usage-bars-10-8": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e076"
+        }
+      },
+      "claude-usage-bars-10-9": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e077"
+        }
+      },
+      "claude-usage-bars-10-10": {
+        "description": "Claude Usage bars",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e078"
+        }
+      },
+      "claude-usage-pie-0": {
+        "description": "Claude Usage pie",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e079"
+        }
+      },
+      "claude-usage-pie-1": {
+        "description": "Claude Usage pie",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e07a"
+        }
+      },
+      "claude-usage-pie-2": {
+        "description": "Claude Usage pie",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e07b"
+        }
+      },
+      "claude-usage-pie-3": {
+        "description": "Claude Usage pie",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e07c"
+        }
+      },
+      "claude-usage-pie-4": {
+        "description": "Claude Usage pie",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e07d"
+        }
+      },
+      "claude-usage-pie-5": {
+        "description": "Claude Usage pie",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e07e"
+        }
+      },
+      "claude-usage-pie-6": {
+        "description": "Claude Usage pie",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e07f"
+        }
+      },
+      "claude-usage-pie-7": {
+        "description": "Claude Usage pie",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e080"
+        }
+      },
+      "claude-usage-pie-8": {
+        "description": "Claude Usage pie",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e081"
+        }
+      },
+      "claude-usage-pie-9": {
+        "description": "Claude Usage pie",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e082"
+        }
+      },
+      "claude-usage-pie-10": {
+        "description": "Claude Usage pie",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e083"
+        }
+      },
+      "claude-usage-pie-11": {
+        "description": "Claude Usage pie",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e084"
+        }
+      },
+      "claude-usage-pie-12": {
+        "description": "Claude Usage pie",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e085"
+        }
+      },
+      "claude-usage-pie-13": {
+        "description": "Claude Usage pie",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e086"
+        }
+      },
+      "claude-usage-pie-14": {
+        "description": "Claude Usage pie",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e087"
+        }
+      },
+      "claude-usage-pie-15": {
+        "description": "Claude Usage pie",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e088"
+        }
+      },
+      "claude-usage-pie-16": {
+        "description": "Claude Usage pie",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e089"
+        }
+      },
+      "claude-usage-pie-17": {
+        "description": "Claude Usage pie",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e08a"
+        }
+      },
+      "claude-usage-pie-18": {
+        "description": "Claude Usage pie",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e08b"
+        }
+      },
+      "claude-usage-pie-19": {
+        "description": "Claude Usage pie",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e08c"
+        }
+      },
+      "claude-usage-pie-20": {
+        "description": "Claude Usage pie",
+        "default": {
+          "fontPath": "./media/claude-usage.ttf",
+          "fontCharacter": "\\e08d"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "font": "node scripts/font.js",
+    "build": "sh scripts/build.sh"
+  },
+  "devDependencies": {
+    "svg2ttf": "^6.1.0"
+  }
+}

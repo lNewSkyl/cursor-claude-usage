@@ -1,0 +1,16 @@
+#!/bin/sh
+set -e
+cd "$(dirname "$0")/.."
+ROOT=$(pwd)
+node scripts/font.js
+rm -rf dist
+stage=dist/stage
+mkdir -p "$stage/extension/media"
+cp extension.js package.json README.md CHANGELOG.md LICENSE "$stage/extension/"
+cp media/icon.png media/claude-usage.ttf "$stage/extension/media/"
+node -e "const f='$stage/extension/package.json',p=require('./'+f);delete p.devDependencies;delete p.scripts;require('fs').writeFileSync(f,JSON.stringify(p,null,2)+'\n')"
+node scripts/manifest.js "$stage/extension/package.json" "$stage"
+file=$(node -p "const p=require('./package.json'); p.publisher+'.'+p.name+'-'+p.version+'.vsix'")
+(cd "$stage" && zip -qrX -D "$ROOT/dist/$file" extension.vsixmanifest '[Content_Types].xml' extension)
+rm -rf "$stage"
+echo "Built dist/$file"
