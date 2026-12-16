@@ -15,11 +15,13 @@ Claude Code subscription limits in the Cursor or VS Code status bar, like the us
 
 Choose it with **Claude Usage: Choose Indicator Display…** in the Command Palette, or in Settings by searching for `claudeUsage.display`.
 
-| Mode | Status bar |
-| --- | --- |
-| `percentageBar` (default) | `✳ 54% • 2h 50m` and an icon with the 5-hour (top) and weekly (bottom) bars |
-| `iconOnly` | `✳` only; hover for the numbers |
-| `cakeDiagram` | only a pie of the 5-hour limit |
+| Mode | Looks like | Status bar |
+| --- | --- | --- |
+| `percentageBar` (default) | <img src="https://raw.githubusercontent.com/lNewSkyl/cursor-claude-usage/main/docs/screenshots/percentageBar.png" height="34" alt="Percentage bar: 82% and 2m until reset, with the bars icon"> | `✳ 54% • 2h 50m` and an icon with the 5-hour (top) and weekly (bottom) bars |
+| `iconOnly` | <img src="https://raw.githubusercontent.com/lNewSkyl/cursor-claude-usage/main/docs/screenshots/iconOnly.png" height="34" alt="Icon only: the asterisk"> | `✳` only; hover for the numbers |
+| `cakeDiagram` | <img src="https://raw.githubusercontent.com/lNewSkyl/cursor-claude-usage/main/docs/screenshots/cakeDiagram.png" height="34" alt="Cake diagram: a pie of the 5-hour limit"> | only a pie of the 5-hour limit |
+
+The screenshots are at 82% of the 5-hour limit, so the indicator is amber; below 75% it has the status bar's usual text color.
 
 With [IDE Kit: Workbench Look](https://open-vsx.org/extension/ide-kit/workbench-look) installed, the indicator is drawn in color: the 5-hour bar (green) and the weekly bar (blue) under the text, and a colored pie. Workbench Look is optional and patches Cursor's files; Claude Usage works the same without it.
 
