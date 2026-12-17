@@ -1,6 +1,6 @@
 # Claude Usage
 
-Claude Code subscription limits in the Cursor or VS Code status bar.
+Claude Code subscription limits in the Cursor status bar.
 
 An asterisk, `54% • 2h 50m`: the 5-hour limit and the time until it resets; the small icon next to it shows two bars, the 5-hour limit on top and the weekly limit below. The tooltip shows both limits with their bars and reset times.
 
@@ -54,7 +54,7 @@ The icon font `media/claude-usage.ttf` and the `icons` section of `package.json`
 
 ## Releasing
 
-Bump `version` in `package.json`, add a `## <version>` entry to `CHANGELOG.md`, commit, and push a tag `v<version>`. The Release workflow builds the VSIX, creates a GitHub release with it and publishes it with trusted publishing, without access tokens, to Open VSX and the Visual Studio Marketplace.
+Bump `version` in `package.json`, add a `## <version>` entry to `CHANGELOG.md`, commit, and push a tag `v<version>`. The Release workflow builds the VSIX, creates a GitHub release with it and publishes it to Open VSX with trusted publishing.
 
 > This is an independent project. It is not affiliated with, endorsed or sponsored by Anthropic or Anysphere, Inc. Claude is a trademark of Anthropic; Cursor is a trademark of Anysphere, Inc.
 
