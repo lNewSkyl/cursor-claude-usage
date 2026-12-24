@@ -1,6 +1,6 @@
 # Claude Usage
 
-Claude Code subscription limits in the Cursor status bar.
+Claude Code subscription limits in the status bar of Cursor, VS Code and other editors based on VS Code.
 
 An asterisk, `54% • 2h 50m`: the 5-hour limit and the time until it resets; the small icon next to it shows two bars, the 5-hour limit on top and the weekly limit below. The tooltip shows both limits with their bars and reset times.
 
@@ -23,7 +23,7 @@ Choose it with **Claude Usage: Choose Indicator Display…** in the Command Pale
 
 The screenshots show Claude Usage on its own, without Workbench Look. The indicator turns amber from 75% and red from 90%.
 
-With [IDE Kit: Workbench Look](https://open-vsx.org/extension/ide-kit/workbench-look) installed, the indicator is drawn in color: the 5-hour bar (green) and the weekly bar (blue) under the text, and a colored pie. Workbench Look is optional and patches Cursor's files; Claude Usage works the same without it.
+With [IDE Kit: Workbench Look](https://open-vsx.org/extension/ide-kit/workbench-look) installed, the indicator is drawn in color: the 5-hour bar (green) and the weekly bar (blue) under the text, and a colored pie. Workbench Look is optional and patches the editor's files; Claude Usage works the same without it.
 
 ## Commands
 
@@ -56,7 +56,7 @@ The icon font `media/claude-usage.ttf` and the `icons` section of `package.json`
 
 Bump `version` in `package.json`, add a `## <version>` entry to `CHANGELOG.md`, commit, and push a tag `v<version>`. The Release workflow builds the VSIX, creates a GitHub release with it and publishes it with trusted publishing, without access tokens, to Open VSX and the Visual Studio Marketplace. In the Marketplace the extension is called `claude-usage-limits`, because `claude-usage` is taken there; `scripts/vscode.js` makes that copy.
 
-> This is an independent project. It is not affiliated with, endorsed or sponsored by Anthropic or Anysphere, Inc. Claude is a trademark of Anthropic; Cursor is a trademark of Anysphere, Inc.
+> This is an independent project. It is not affiliated with, endorsed or sponsored by Anthropic, Anysphere, Inc. or Microsoft Corporation. Claude is a trademark of Anthropic; Cursor is a trademark of Anysphere, Inc.; Visual Studio Code is a trademark of Microsoft Corporation.
 
 ## License
 

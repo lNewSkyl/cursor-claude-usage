@@ -22,13 +22,12 @@ edit('package.json', (text) => {
 });
 edit('README.md', (text) => {
   let s = swap(text, '# Claude Usage\n', '# Claude Usage Limits\n');
-  s = swap(s, 'in the Cursor status bar', 'in the VS Code status bar');
-  // Workbench Look changes the files of Cursor and is not in this store.
-  s = swap(s, 'The screenshots show Claude Usage on its own, without Workbench Look. ', '');
-  s = s.replace(/^With \[IDE Kit: Workbench Look\].*\n\n/m, '');
-  s = swap(s, 'Anthropic or Anysphere, Inc.', 'Anthropic or Microsoft Corporation.');
-  s = swap(s, 'Cursor is a trademark of Anysphere, Inc.', 'Visual Studio Code is a trademark of Microsoft Corporation.');
+  s = swap(s, 'in the status bar of Cursor, VS Code and other editors based on VS Code', 'in the VS Code status bar');
+  // Its page in this store has a longer name than on Open VSX.
+  s = swap(s, 'https://open-vsx.org/extension/ide-kit/workbench-look', 'https://github.com/lNewSkyl/ide-kit#workbench-look');
+  s = swap(s, 'Anthropic, Anysphere, Inc. or Microsoft Corporation.', 'Anthropic or Microsoft Corporation.');
+  s = swap(s, ' Cursor is a trademark of Anysphere, Inc.;', '');
   s = swap(s, '[MIT](LICENSE)', '[MIT](https://github.com/lNewSkyl/cursor-claude-usage/blob/main/LICENSE)');
-  if (/\bCursor\b|Workbench Look/.test(s)) throw new Error('vscode.js: the README still names Cursor or Workbench Look');
+  if (/\bCursor\b/.test(s)) throw new Error('vscode.js: the README still names Cursor');
   return s;
 });

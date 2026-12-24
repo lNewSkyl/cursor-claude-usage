@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3 (2026-12-25)
+
+- The description fits every editor based on VS Code. Nothing changed in the extension.
+
 ## 0.1.2 (2026-12-17)
 
 - First version published to Open VSX from GitHub by the release workflow, with no access token. Nothing changed in the extension.
