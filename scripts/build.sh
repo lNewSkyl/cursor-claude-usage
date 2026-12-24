@@ -6,7 +6,9 @@ node scripts/font.js
 rm -rf dist
 stage=dist/stage
 mkdir -p "$stage/extension/media"
-cp extension.js package.json README.md CHANGELOG.md LICENSE "$stage/extension/"
+cp extension.js package.json README.md CHANGELOG.md "$stage/extension/"
+# With an extension of its own: a file without one has no content type in the package.
+cp LICENSE "$stage/extension/LICENSE.txt"
 cp media/icon.png media/claude-usage.ttf "$stage/extension/media/"
 node -e "const f='$stage/extension/package.json',p=require('./'+f);delete p.devDependencies;delete p.scripts;require('fs').writeFileSync(f,JSON.stringify(p,null,2)+'\n')"
 node scripts/manifest.js "$stage/extension/package.json" "$stage"
