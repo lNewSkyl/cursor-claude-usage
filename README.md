@@ -54,7 +54,7 @@ The icon font `media/claude-usage.ttf` and the `icons` section of `package.json`
 
 ## Releasing
 
-Bump `version` in `package.json`, add a `## <version>` entry to `CHANGELOG.md`, commit, and push a tag `v<version>`. The Release workflow builds the VSIX, creates a GitHub release with it and publishes it with trusted publishing, without access tokens, to Open VSX and the Visual Studio Marketplace.
+Bump `version` in `package.json`, add a `## <version>` entry to `CHANGELOG.md`, commit, and push a tag `v<version>`. The Release workflow builds the VSIX, creates a GitHub release with it and publishes it with trusted publishing, without access tokens, to Open VSX and the Visual Studio Marketplace. In the Marketplace the extension is called `claude-usage-limits`, because `claude-usage` is taken there; `scripts/vscode.js` makes that copy.
 
 > This is an independent project. It is not affiliated with, endorsed or sponsored by Anthropic or Anysphere, Inc. Claude is a trademark of Anthropic; Cursor is a trademark of Anysphere, Inc.
 
